@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dc7xbn1plq2oa"]
+
+[ext_resource type="Texture2D" uid="uid://43pukg8u7j7a" path="res://assets/tiles/AI_tiles_large_transparent1.png" id="1_2pqqt"]
+[ext_resource type="Script" uid="uid://yhlqr65ay44v" path="res://fire.gd" id="1_5ltu8"]
+
+[node name="Fire" type="RigidBody2D" unique_id=483465595]
+collision_layer = 2
+collision_mask = 6
+script = ExtResource("1_5ltu8")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=410339450]
+polygon = PackedVector2Array(0, -35, -29, 18, -17, 48, 20, 48, 31, 18)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=290196875]
+texture = ExtResource("1_2pqqt")
+region_enabled = true
+region_rect = Rect2(16, 115, 96, 96)

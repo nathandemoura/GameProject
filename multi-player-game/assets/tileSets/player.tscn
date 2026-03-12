@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cua0q8rwdwcl"]
+
+[ext_resource type="Script" uid="uid://dx1vklqtbj4ih" path="res://player.gd" id="1_ghupo"]
+[ext_resource type="Script" uid="uid://rpj1u7nomdxh" path="res://collision_shape_2d.gd" id="2_ygcjy"]
+[ext_resource type="Texture2D" uid="uid://cmlmeyatywock" path="res://assets/tiles/AI_tiles with characters_resized.png" id="3_q1qy8"]
+[ext_resource type="Script" uid="uid://hxn5midjk20v" path="res://sprite_2d.gd" id="4_u0374"]
+[ext_resource type="Script" uid="uid://78h0c7xbn1c7" path="res://grab_area.gd" id="5_1rn4i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e2o6t"]
+radius = 15.033297
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mfdv2"]
+radius = 23.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1521625749]
+z_index = 10
+z_as_relative = false
+position = Vector2(48, 336)
+script = ExtResource("1_ghupo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1575639160]
+shape = SubResource("CircleShape2D_e2o6t")
+script = ExtResource("2_ygcjy")
+
+[node name="Fire_fighter" type="Sprite2D" parent="." unique_id=1534404141]
+z_index = 1
+position = Vector2(-1, 0)
+texture = ExtResource("3_q1qy8")
+region_enabled = true
+region_rect = Rect2(150, 146, 42, 42)
+script = ExtResource("4_u0374")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1554936008]
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=166477681]
+collision_mask = 3
+
+[node name="grab_joint" type="PinJoint2D" parent="." unique_id=1746302126]
+node_a = NodePath("..")
+
+[node name="grab_area" type="Area2D" parent="." unique_id=1710828421]
+disable_mode = 2
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("5_1rn4i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="grab_area" unique_id=1061602140]
+shape = SubResource("CircleShape2D_mfdv2")
+
+[connection signal="body_entered" from="grab_area" to="grab_area" method="_on_body_entered"]
+[connection signal="body_exited" from="grab_area" to="grab_area" method="_on_body_exited"]

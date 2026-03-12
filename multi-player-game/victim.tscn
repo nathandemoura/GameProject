@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c82o1sr76lhhr"]
+
+[ext_resource type="Script" uid="uid://ivr073hws0n6" path="res://victim.gd" id="1_3rcnc"]
+[ext_resource type="Texture2D" uid="uid://cmlmeyatywock" path="res://assets/tiles/AI_tiles with characters_resized.png" id="1_itdst"]
+[ext_resource type="Script" uid="uid://bol455jnt3453" path="res://collision_polygon_2d.gd" id="3_ufvp5"]
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1326405920]
+physics_interpolation_mode = 2
+z_index = 11
+collision_layer = 4
+collision_mask = 4
+gravity_scale = 0.0
+script = ExtResource("1_3rcnc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=166750472]
+texture = ExtResource("1_itdst")
+region_enabled = true
+region_rect = Rect2(52, 102, 48, 48)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1855752964]
+polygon = PackedVector2Array(-16, 19, 19, 19, 11, -18, -10, -18)
+script = ExtResource("3_ufvp5")
+
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

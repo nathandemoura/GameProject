@@ -1,0 +1,18 @@
+[gd_resource type="TileSet" format=3 uid="uid://b5tto0ykugnja"]
+
+[ext_resource type="Texture2D" uid="uid://cmlmeyatywock" path="res://assets/tiles/AI_tiles with characters_resized.png" id="1_tgn62"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tgn62"]
+texture = ExtResource("1_tgn62")
+margins = Vector2i(9, 9)
+separation = Vector2i(5, 5)
+texture_region_size = Vector2i(42, 42)
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+3:0/0 = 0
+1:2/0 = 0
+
+[resource]
+tile_size = Vector2i(96, 96)
+sources/0 = SubResource("TileSetAtlasSource_tgn62")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bq40rh1v65q5g"]
+
+[ext_resource type="Script" uid="uid://b5bcjt1k2a5xc" path="res://PlayerManager.gd" id="1_vncf4"]
+
+[node name="PlayerManager" type="Node" unique_id=1997041192]
+script = ExtResource("1_vncf4")

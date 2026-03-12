@@ -1,0 +1,17 @@
+[gd_resource type="TileSet" format=3 uid="uid://j7v0t7mgu3gb"]
+
+[ext_resource type="Texture2D" uid="uid://43pukg8u7j7a" path="res://assets/tiles/AI_tiles_large_transparent1.png" id="1_jghrw"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jkhfl"]
+texture = ExtResource("1_jghrw")
+margins = Vector2i(16, 16)
+separation = Vector2i(13, 13)
+texture_region_size = Vector2i(96, 96)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-34.39155, -23.043541, -30.99168, 33.620903, 38.51671, 34.75419, 40.027756, -26.06565)
+
+[resource]
+tile_size = Vector2i(96, 96)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_jkhfl")
